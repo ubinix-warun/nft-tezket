@@ -13,7 +13,8 @@ const faucet1 = require('../faucet1.json');
 // ];
 // ---------------------------------------------------------------------
 
-const rpc = 'https://ithacanet.ecadinfra.com';
+const rpc = 'https://ghostnet.smartpy.io';
+
 const signer = InMemorySigner.fromFundraiser(faucet1.email, faucet1.password, faucet1.mnemonic.join(' '));
 
 const Tezos = new TezosToolkit(rpc);

@@ -1,28 +1,30 @@
-const { TezosToolkit } = require('@taquito/taquito');
-const { InMemorySigner } = require('@taquito/signer');
+import { TezosToolkit } from "@taquito/taquito";
+import { InMemorySigner } from "@taquito/signer";
 
-// https://ithacanet.ecadinfra.com // ----------------------------------
-const faucet1 = require('../faucet1.json');
-// const faucet2 = require('../faucet2.json');
-const faucets = [
-//     // faucet1, // ACTIVATED // tz1UdAFNh3GafdxoXg4D2BefeYU2g6fGJUYF
-//     // faucet2  // ACTIVATED // tz1gcUBbFpRzVgPSU2hrHg3dPTNp5NC5ncQH
-];
-// ---------------------------------------------------------------------
+async function activateAccount() {
+  try {
+    // RPC cho Ghostnet (testnet hiện tại của Tezos)
+    const rpc = "https://rpc.ghostnet.teztnets.com";
+    const Tezos = new TezosToolkit(rpc);
 
-const rpc = 'https://ithacanet.ecadinfra.com';
-const Tezos = new TezosToolkit(rpc);
+    // ⚠️ Đặt private key testnet ở đây (bắt đầu bằng edsk...)
+    const secretKey = "edskReDvo8FCku8eskFixeDfkgKXBTcNJ1QciNyQQLXLjzcVKW4vLuFBfPc6Hmg5ofoQUpVJHwgKEiU4YdA5fxFxD3sPrdwgZQ"; 
 
-Tezos.setSignerProvider(InMemorySigner.fromFundraiser(faucet1.email, faucet1.password, faucet1.mnemonic.join(' ')))
+    // Gắn signer vào Tezos toolkit
+    Tezos.setProvider({ signer: await InMemorySigner.fromSecretKey(secretKey) });
 
-const activateFaucets = async () => {
-    for (const faucet of faucets) {
-        const {pkh, activation_code} = faucet;
-        const operation = await Tezos.tz.activate(pkh, activation_code);
-        await operation.confirmation();
-    }
+    // Kiểm tra địa chỉ ví từ private key
+    const pkh = await Tezos.signer.publicKeyHash();
+    console.log("🔑 Account:", pkh);
+
+    // Kiểm tra balance
+    const balance = await Tezos.tz.getBalance(pkh);
+    console.log(`💰 Balance: ${balance.toNumber() / 1_000_000} XTZ`);
+
+    console.log("✅ Account is ready to use on Ghostnet!");
+  } catch (error) {
+    console.error("❌ Error activating account:", error);
+  }
 }
 
-(async () => {
-    await activateFaucets();
-})().catch(e => console.error(e));
+activateAccount();
