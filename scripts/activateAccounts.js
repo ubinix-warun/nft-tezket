@@ -8,7 +8,7 @@ async function activateAccount() {
     const Tezos = new TezosToolkit(rpc);
 
     // ⚠️ Đặt private key testnet ở đây (bắt đầu bằng edsk...)
-    const secretKey = "edskReDvo8FCku8eskFixeDfkgKXBTcNJ1QciNyQQLXLjzcVKW4vLuFBfPc6Hmg5ofoQUpVJHwgKEiU4YdA5fxFxD3sPrdwgZQ"; 
+    const secretKey = ""; 
 
     // Gắn signer vào Tezos toolkit
     Tezos.setProvider({ signer: await InMemorySigner.fromSecretKey(secretKey) });
